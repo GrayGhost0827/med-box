@@ -6,7 +6,7 @@
 
 ![今日用药：时段清单、进度环与低库存提醒](screenshots/01-today.png)
 
-`Android 8.0+` · `离线可用` · `不申请网络权限` · `零第三方依赖` · `APK 约 87 KB` · `v1.0`
+`Android 8.0+` · `离线可用` · `不申请网络权限` · `零第三方依赖` · `APK 约 91 KB` · `v1.0`
 
 ---
 
@@ -56,7 +56,9 @@
 
 ### 下载安装
 
-- 下载 [`releases/药盒-v1.0.apk`](releases/药盒-v1.0.apk)（86,570 字节，约 87 KB，Android 8.0+）
+- 下载 [`releases/MedBox-v1.0.apk`](releases/MedBox-v1.0.apk)（90,666 字节，约 91 KB，Android 8.0+）
+- 发布签名：release 证书 `CN=GrayGhost Portfolio`（RSA 4096，SHA-256 `0805ae3e75bdb62452253a5537e5527425fed13a42b0b770a80ba95f996e863c`）；校验方式与证书详情见 [`docs/测试报告.md`](docs/测试报告.md)。
+- 镜像：[AtomGit · GrayGhost/med-box](https://atomgit.com/GrayGhost/med-box)（GitHub 为主仓库，内容同步更新）。
 - 文件管理器点开安装；首次需允许「安装未知应用」；新版本直接覆盖安装，数据保留；**卸载会清空本地数据**，请先在「设置 → 导出备份」保存 JSON。
 - 完整使用说明见 [`docs/使用说明.md`](docs/使用说明.md)。
 - 本仓库是作品集项目：包含可安装 APK、截图与技术文档，**不包含完整源码**（关键实现以代码片段形式放在 [`docs/技术实现.md`](docs/技术实现.md)）。
@@ -72,7 +74,7 @@
 | 决策 | 选择 | 理由 |
 | --- | --- | --- |
 | 语言 / UI | 纯 Java 8 + 原生 View（无 AndroidX / Material） | 依赖为零，APK 小、启动快；界面全部用代码搭，宽窄屏同一套组件切换排布 |
-| 依赖 | 零第三方依赖，APK 86,570 字节 | 不引网络库 / 图片库 / JSON 库；JSON 用系统 `org.json`，xlsx 手写 OOXML |
+| 依赖 | 零第三方依赖，APK 90,666 字节 | 不引网络库 / 图片库 / JSON 库；JSON 用系统 `org.json`，xlsx 手写 OOXML |
 | 存储 | 本机 JSON（`files/medbox.json`），原子写 + `.bak` 回退 | 无数据库、无账号；单文件易备份、易校验 |
 | 权限 | 仅 `POST_NOTIFICATIONS`；无 INTERNET / 存储 / 精确闹钟 | 离线隐私是卖点；导出走 SAF，不申请存储权限 |
 | 时间与金额式精度 | `java.time`；数量用千分之一整数（`int`） | minSdk 26 原生支持；避免 `0.1 + 0.2` 的浮点误差 |
@@ -151,7 +153,7 @@
 ### 测试
 
 - JVM 单元测试 **39 个全部通过**（`39 passed, 0 failed`）：Qty 解析/格式化、剩余天数与低库存边界、打卡幂等与撤销、库存不足扣到 0、skipped 与 taken 互转、应服口径（含恰好在点）、7/30 天窗口、示例种子时间感知、提醒 id 与计划、删除级联、表单校验、报告行与 xlsx 结构。
-- 构建验证：`com.dsh.medbox` v1.0，minSdk 26 / targetSdk 34；APK 86,570 字节；权限仅 `POST_NOTIFICATIONS`，无 INTERNET；签名校验通过。
+- 构建验证：`com.dsh.medbox` v1.0，minSdk 26 / targetSdk 34；APK 90,666 字节；权限仅 `POST_NOTIFICATIONS`，无 INTERNET；签名校验通过。
 - XLSX 校验：真实示例数据生成 6,221 字节报告，`openpyxl` 读出 3 个工作表（4 / 42 / 30 行数据）、冻结 A2、中文表头与内容正确。
 - 真机验证：Yan's Pad 2880×1800 横屏拍出 5 张截图，覆盖今日、药品、记录、添加弹层、报告弹层；细节与未覆盖项见 [`docs/测试报告.md`](docs/测试报告.md)。
 
